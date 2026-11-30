@@ -120,7 +120,9 @@ Stav k 30. 11. 2026.
 
 - [x] Demo účty pre reviewerov (hlavný a záložný) vytvorené.
 - [x] Demo účty overené v simulátore: oba vidia kurzy Z, S a P; test, cvičný test a offline stiahnutie fungujú (mazanie účtu na nich neskúšať).
-- [ ] Aktualizovať PDF predpisov na webe (`public/dokumenty`) podľa slov-lex.sk: zákon 473/2005 je vymenený (od 12. 6. 2026) a nasadený; Ústava SR je stále verzia platná do 4. 8. 1998; overiť zákon 190/2003 a vyhlášky 634/2005 a 555/2003. Preveriť, či sa novela 473/2005 netýka testových otázok a rád.
+- [x] PDF predpisov na webe sú aktuálne (30. 11. 2026): Ústava SR (od 1. 11. 2025), zákon 190/2003 (od 1. 11. 2026) a 473/2005 (od 12. 6. 2026) vymenené a nasadené; vyhlášky 634/2005 (od 1. 1. 2024) a 555/2003 (od 1. 1. 2004) overené na Slov-Lexe.
+- [x] Vplyv zmien zákonov: rady v appke upravovať netreba; v otázkach S a P sa starý pojem „odpis … registra“ v databáze nenachádza.
+- [ ] Lektor: posúdiť, či do otázok alebo výkladu kurzu Z doplniť novú výnimku o zníženej sluchovej ostrosti pri skupinách E a F (190/2003, § 17 a § 22).
 - [x] Formulár preukazu: údaje sa dajú uložiť len v telefóne; telefón a súhlas sa vyžadujú len pri zapnutí SMS (overené v simulátore). Upravený text súhlasu zahrnúť do právnej kontroly.
 - [x] Prihlasovacie údaje zadané v Play Console.
 - [ ] Prihlasovacie údaje zadať v App Store Connect.
