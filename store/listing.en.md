@@ -24,28 +24,33 @@ Exam prep for the Slovak firearms licence and security guard (SBS) licence.
 
 **Full description (max 4000):**
 ```
-SafeCore is the companion app for students of SafeCore courses preparing for the Slovak firearms licence exam and the professional competence exam for private security services (SBS). Everything you need to prepare is in your pocket.
+SafeCore is the companion app for students of SafeCore courses preparing for the Slovak firearms licence and for the professional competence exams for private security services (SBS). The app and its content are in Slovak.
 
-Access is for customers who have purchased a SafeCore course. Sign in with the same e-mail and password you use on safecore.sk. The app and its content are in Slovak.
+Access is for customers who have purchased a SafeCore course. Sign in with the same e-mail and password you use on safecore.sk. The app offers no registration and no purchases.
 
 WHAT YOU GET
 
-• Practice tests – questions for each course (types Z, S and P) with instant feedback on every answer and a score at the end.
-• Mock exam – a test in the same format, length and scoring as the real exam, including a time limit.
+• Practice tests – questions for course types Z, S and P with answer feedback and a score at the end.
+• Mock exam for types S and P – with a time limit and scoring.
 • Continue studying – the app remembers your unfinished test so you can pick up where you left off.
 • Offline mode – download tests and keep practising without a connection.
-• Laws and legislation – current texts of the relevant regulations as PDF inside the app, with offline download and printing.
+• Laws and legislation – selected regulations as PDF inside the app, with offline download and printing.
 • Documents and forms – forms for the firearms licence and for SBS, ready to download and print.
-• Tips – how to apply, how the exam works, what to do after the result or for a retake.
-• Licence validity – save the expiry date of your firearms or SBS licence and turn on a reminder. We send an SMS and a notification 3 months and 7 days before it expires, so you can renew in time. You can cancel the reminder at any time.
+• Tips – how to apply for a firearms licence and how the exam works.
+• Licence validity – save the expiry date of your firearms or SBS licence. If you turn on the reminder, we send an SMS 3 months and 7 days before it expires, plus a notification if notifications are allowed.
+• Study reminders – choose the days and time when the app should remind you to practise.
 
 YOUR DATA
 
-Your licence number and name stay only on your phone, in secure storage. Only the expiry date and, if you turn on the SMS reminder, your phone number are sent to our server. You can delete your account at any time in the app (Profile → Delete account).
+Your name and number from the licence stay only on your phone, in secure storage. The expiry date and your phone number are sent to our server only if you turn on the SMS reminder. You can delete your account in the app (Profile → Delete account).
 
-ABOUT SAFECORE
+IMPORTANT NOTICE
 
-SafeCore, s.r.o. runs courses and exam preparation for people applying for a firearms licence and for security industry staff. More at safecore.sk.
+SafeCore, s.r.o. is a private company. This is not an official government app; it does not represent and is not affiliated with any government entity. It is for educational purposes and does not replace official or legal information.
+
+Official sources:
+• Legislation – Slov-Lex: https://www.slov-lex.sk
+• Ministry of Interior of the Slovak Republic (firearms licences, private security, forms): https://www.minv.sk
 ```
 
 ## App Store (iOS)
@@ -124,15 +129,20 @@ Backup account with the same access. Use it to test account deletion.
 
 ## Google Play Data safety
 
-| Data | Collected | Shared | Purpose | Required |
-|---|---|---|---|---|
-| E-mail and name (account) | Yes | No | Account management, authentication | Yes |
-| Phone number | Yes (only if SMS reminder is on) | Yes – SMS gateway Twilio (processor) | App functionality (reminder) | No |
-| Licence expiry date | Yes (only for the reminder) | No | App functionality | No |
-| Test results and progress | Yes | No | App functionality | Yes |
-| Device identifier (push token) | Yes (after notifications are allowed) | Yes – Expo Push Service (processor) | App functionality | No |
+Matches the answers entered in Play Console on 29 Nov 2026. Nothing is declared as "shared": Twilio (SMS) and Expo (push) process data on behalf of SafeCore as service providers.
 
-- No ads, no tracking, no third-party analytics or crash reporting.
-- Data is encrypted in transit (HTTPS).
-- Users can request data deletion: yes (in the app and on the website).
-- Target audience: adults.
+| Data type | Collected | Shared | Purpose | Required |
+|---|---|---|---|---|
+| Name (declared to be safe; the app itself does not send it) | Yes | No | App functionality, account management | Yes |
+| E-mail address | Yes | No | App functionality, account management | Yes |
+| User IDs | Yes | No | App functionality, account management | Yes |
+| Phone number (SMS reminder) | Yes | No | App functionality | No |
+| Other personal info (licence type and expiry date for SMS) | Yes | No | App functionality | No |
+| App activity – other actions (test results) | Yes | No | App functionality | Yes |
+| Device or other IDs (push) | Yes | No | App functionality | Yes |
+
+- Data is not processed only ephemerally and is encrypted in transit (HTTPS).
+- Accounts cannot be created in the app; they are created outside it (service subscription, employer).
+- Users can request data deletion (in the app and at https://safecore.sk/zmazanie-uctu).
+- No ads, analytics or crash reporting in the app; no advertising ID.
+- Target audience: 18+.

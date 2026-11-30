@@ -23,44 +23,54 @@ Príprava na zbrojný preukaz a SBS: testy, zákony, pripomienka platnosti.
 
 **Plný popis (max 4000):**
 ```
-SafeCore je sprievodná aplikácia pre študentov kurzov SafeCore na zbrojný preukaz a odbornú spôsobilosť pre súkromnú bezpečnostnú službu (SBS). Všetko na prípravu na skúšku máte po ruke v telefóne.
+SafeCore je sprievodná aplikácia pre študentov kurzov SafeCore, ktorí sa pripravujú na zbrojný preukaz a na odbornú spôsobilosť pre súkromnú bezpečnostnú službu (SBS).
 
-Prístup majú zákazníci, ktorí majú zakúpený kurz SafeCore. Prihlásite sa rovnakým e-mailom a heslom ako na webe safecore.sk.
+Prístup majú zákazníci so zakúpeným kurzom SafeCore. Prihlásite sa rovnakým e-mailom a heslom ako na webe safecore.sk. Aplikácia neumožňuje registráciu ani nákup.
 
 ČO V APLIKÁCII NÁJDETE
 
-• Testy na precvičovanie – otázky k jednotlivým kurzom (typ Z, S a P) s okamžitou kontrolou správnej odpovede a výsledkom na konci.
-• Cvičná skúška – test v rovnakom formáte, rozsahu a bodovaní ako ostrá skúška, vrátane časového limitu.
+• Testy na precvičovanie – otázky ku kurzom typu Z, S a P s kontrolou odpovedí a výsledkom na konci.
+• Cvičný test pre typ S a P – s časovým limitom a bodovaním.
 • Pokračuj v štúdiu – appka si pamätá rozpracovaný test, takže pokračujete tam, kde ste skončili.
-• Offline režim – stiahnite si testy a pripravujte sa aj bez pripojenia (napr. vo vlaku).
-• Zákony a legislatíva – aktuálne znenia predpisov v PDF priamo v aplikácii, s možnosťou stiahnuť na offline čítanie a vytlačiť.
+• Offline režim – stiahnite si testy a pripravujte sa aj bez pripojenia.
+• Zákony a legislatíva – vybrané predpisy v PDF priamo v aplikácii, s možnosťou stiahnuť ich na offline čítanie a vytlačiť.
 • Dokumenty a tlačivá – tlačivá k zbrojnému preukazu a k SBS na stiahnutie a tlač.
-• Rady a tipy – ako podať žiadosť, ako prebieha skúška, čo robiť po výsledku alebo pri náhradnom termíne.
-• Platnosť preukazu – uložte si dátum platnosti zbrojného preukazu alebo preukazu SBS a zapnite si upozornenie. Pošleme vám SMS a notifikáciu 3 mesiace a 7 dní pred koncom platnosti, aby ste si obnovu vybavili včas. Upozornenie môžete kedykoľvek zrušiť.
+• Rady a tipy – ako podať žiadosť o zbrojný preukaz a ako prebieha skúška.
+• Platnosť preukazu – uložte si dátum platnosti zbrojného preukazu alebo preukazu SBS. Ak si zapnete upozornenie, pošleme vám SMS 3 mesiace a 7 dní pred koncom platnosti, pri povolených oznámeniach aj notifikáciu.
+• Pripomienky štúdia – nastavte si dni a čas, kedy vám má appka pripomenúť precvičovanie.
 
 OCHRANA ÚDAJOV
 
-Číslo a meno z preukazu zostávajú len vo vašom telefóne v zabezpečenom úložisku. Na server sa posiela len dátum platnosti a telefónne číslo, ak si zapnete SMS upozornenie. Účet môžete kedykoľvek zmazať priamo v aplikácii (Profil → Zmazať účet).
+Meno a číslo z preukazu zostávajú len vo vašom telefóne v zabezpečenom úložisku. Dátum platnosti a telefónne číslo sa posielajú na server iba vtedy, ak si zapnete SMS upozornenie. Účet môžete zmazať priamo v aplikácii (Profil → Zmazať účet).
 
-O SAFECORE
+DÔLEŽITÉ UPOZORNENIE
 
-SafeCore, s.r.o. pripravuje kurzy a skúšky pre záujemcov o zbrojný preukaz a pre pracovníkov bezpečnostných služieb. Viac na safecore.sk.
+SafeCore, s.r.o. je súkromná spoločnosť. Aplikácia nie je oficiálnou aplikáciou štátneho orgánu, žiadny štátny orgán nezastupuje a nie je s ním prepojená. Má vzdelávací účel a nenahrádza úradné ani právne informácie.
+
+Oficiálne zdroje:
+• Právne predpisy – Slov-Lex: https://www.slov-lex.sk
+• Ministerstvo vnútra SR (zbrojné preukazy, súkromná bezpečnosť, tlačivá): https://www.minv.sk
 ```
 
 **Údaje na Data safety (Play Console → Zásady aplikácie → Bezpečnosť údajov):**
 
-| Údaj | Zbiera sa | Zdieľa sa | Účel | Povinné |
-|---|---|---|---|---|
-| E-mail a meno (účet) | Áno | Nie | Správa účtu, autentifikácia | Áno |
-| Telefónne číslo | Áno (len ak zapnete SMS upozornenie) | Áno – SMS bránou Twilio (spracovateľ) | Funkcie aplikácie (upozornenie) | Nie |
-| Dátum platnosti preukazu | Áno (len pri upozornení) | Nie | Funkcie aplikácie | Nie |
-| Výsledky a postup v testoch | Áno | Nie | Funkcie aplikácie | Áno |
-| Identifikátor zariadenia (push token) | Áno (po povolení notifikácií) | Áno – Expo Push Service (spracovateľ) | Funkcie aplikácie | Nie |
+Zodpovedá odpovediam zadaným v Play Console 29. 11. 2026. Nič sa neoznačuje ako „zdieľané“: Twilio (SMS) a Expo (push) spracúvajú údaje v mene SafeCore ako poskytovatelia služieb.
 
-- Žiadna reklama, žiadne sledovanie, žiadna analytika ani crash-reporting tretích strán.
-- Údaje sú šifrované pri prenose (HTTPS).
-- Používateľ môže požiadať o zmazanie údajov: áno (v aplikácii aj na webe).
-- Cieľová skupina: dospelí (18+ je bezpečná voľba; nie je to aplikácia pre deti).
+| Typ údajov | Zhromažďuje sa | Zdieľa sa | Účel | Povinné |
+|---|---|---|---|---|
+| Meno (uvedené z opatrnosti, appka ho sama neodosiela) | Áno | Nie | Funkcie aplikácie, správa účtu | Áno |
+| E-mailová adresa | Áno | Nie | Funkcie aplikácie, správa účtu | Áno |
+| Identifikátory používateľa | Áno | Nie | Funkcie aplikácie, správa účtu | Áno |
+| Telefónne číslo (SMS upozornenie) | Áno | Nie | Funkcie aplikácie | Nie |
+| Ďalšie osobné informácie (typ a platnosť preukazu pri SMS) | Áno | Nie | Funkcie aplikácie | Nie |
+| Aktivita v aplikácii – iné akcie (výsledky testov) | Áno | Nie | Funkcie aplikácie | Áno |
+| Zariadenie alebo iné identifikátory (push) | Áno | Nie | Funkcie aplikácie | Áno |
+
+- Údaje sa nespracúvajú iba dočasne a pri prenose sú šifrované (HTTPS).
+- Účet sa v appke vytvoriť nedá; vzniká mimo nej (odber služby, zamestnávateľ).
+- O zmazanie údajov sa dá požiadať (v appke aj cez https://safecore.sk/zmazanie-uctu).
+- Appka neobsahuje reklamu, analytiku ani nástroj na hlásenie chýb; reklamný identifikátor nepoužíva.
+- Cieľová skupina: 18+.
 
 ## App Store (iOS)
 
@@ -86,7 +96,7 @@ zbrojný preukaz,SBS,skúška,testy,legislatíva,bezpečnostná služba,zbraň,p
 
 **Vekové hodnotenie (dotazník):** obsah sa týka legálneho vlastníctva zbraní (vzdelávanie, bez zobrazenia násilia). Pri otázke na zbrane/násilie odpovedať podľa dotazníka (väčšinou „žiadne“ alebo „zriedkavé/mierne – iba textový/vzdelávací odkaz“). Výsledok skontrolovať, odporúčané 12+ až 17+ podľa toho, ako dotazník interpretuje tému zbraní.
 
-## Screenshoty (treba nafotiť)
+## Screenshoty a grafika
 
 Odporúčané zábery (tmavý režim, s demo účtom):
 1. Domov (sekcie, „Pokračuj v štúdiu“)
@@ -99,25 +109,34 @@ Odporúčané zábery (tmavý režim, s demo účtom):
 
 Rozmery: iPhone 6,9″ (1320×2868) a 6,5″ (1284×2778) pre App Store; Play: min. 2 snímky telefónu, 16:9 alebo 9:16, 320–3840 px. Feature graphic Play: 1024×500.
 
+Hotové súbory:
+- Play ikona 512×512 a feature graphic: `store/graphics/play/`
+- Play screenshoty (1434×2868, iOS zábery doplnené po stranách na pomer 2:1): `store/screenshots/play/`. Sú z iOS simulátora; po otestovaní Androidu zvážiť nafotenie z Androidu.
+- App Store screenshoty (1320×2868): `store/screenshots/ios/`
+
 ## Čo ešte chýba pred odoslaním
 
-Stav k 27. 11. 2026.
+Stav k 30. 11. 2026.
 
 - [x] Demo účty pre reviewerov (hlavný a záložný) vytvorené.
 - [x] Demo účty overené v simulátore: oba vidia kurzy Z, S a P; test, cvičný test a offline stiahnutie fungujú (mazanie účtu na nich neskúšať).
 - [ ] Aktualizovať PDF predpisov na webe (`public/dokumenty`) podľa slov-lex.sk: zákon 473/2005 je vymenený (od 12. 6. 2026) a nasadený; Ústava SR je stále verzia platná do 4. 8. 1998; overiť zákon 190/2003 a vyhlášky 634/2005 a 555/2003. Preveriť, či sa novela 473/2005 netýka testových otázok a rád.
 - [x] Formulár preukazu: údaje sa dajú uložiť len v telefóne; telefón a súhlas sa vyžadujú len pri zapnutí SMS (overené v simulátore). Upravený text súhlasu zahrnúť do právnej kontroly.
-- [ ] Prihlasovacie údaje zadať v App Store Connect a Play Console.
+- [x] Prihlasovacie údaje zadané v Play Console.
+- [ ] Prihlasovacie údaje zadať v App Store Connect.
 - [x] Apple Developer účet overený.
 - [x] Play Console účet organizácie vytvorený, poplatok zaplatený, status obchodníka deklarovaný.
 - [x] Play Console: overenia účtu vybavené (totožnosť a ostatné úlohy na domovskej stránke).
-- [ ] Play Console: vytvoriť appku SafeCore (balík `sk.safecore.mobile`).
-- [ ] Play Console → Obsah aplikácie: status obchodníka pre appku, prístup k appke, Data safety, hodnotenie obsahu.
+- [x] Play Console: appka SafeCore vytvorená, kategória (Vzdelávanie) a kontakty vyplnené.
+- [x] Play Console → Obsah aplikácie: všetkých 11 deklarácií vyplnených (hodnotenie obsahu PEGI 3).
 - [x] Screenshoty pre iOS: zábery 1–7 (1320×2868) v `store/screenshots/ios/`.
-- [ ] Google Play: upraviť pomer strán screenshotov (max 2:1) a pripraviť feature graphic 1024×500.
+- [x] Google Play: screenshoty (max 2:1), ikona 512×512 a feature graphic 1024×500 pripravené.
+- [x] Google Play: záznam v obchode vložený a uložený v konzole (na kontrolu zatiaľ neodoslaný).
+- [ ] Pred vydaním nahradiť screenshoty v Play zábermi z Androidu (telefón aj tablet). Dočasné tabletové v `store/screenshots/play-tablet/` sú iPhone zábery doplnené na 9:16.
 - [ ] App Store Connect: zmeniť názov appky na „SafeCore“, doplniť `ascAppId` do `eas.json`.
 - [ ] Produkčné buildy iOS a Android; Android otestovať na zariadení alebo emulátore (zatiaľ netestovaný).
 - [ ] Otestovať zrušenie pripomienky nedokončeného testu po jeho dokončení a automatickú pripomienku platnosti zo servera.
 - [ ] Právnik/zodpovedná osoba prejde text na webe (ochrana osobných údajov, Twilio DPF; či text a súhlas so SMS pokrývajú aj push).
-- [ ] Popis pre Google Play: overiť, či treba vetu, že appka nezastupuje štátny orgán, a odkazy na oficiálne zdroje (zákony, tlačivá).
+- [x] Popis pre Google Play doplnený o upozornenie, že appka nezastupuje štátny orgán, a odkazy na Slov-Lex a MV SR.
+- [ ] Overiť pôvod tlačív a rád (či zodpovedajú uvedeným oficiálnym zdrojom).
 - [ ] Skontrolovať, že popis nepridáva odkaz na nákup (pravidlá obchodov).
