@@ -94,7 +94,7 @@ zbrojný preukaz,SBS,skúška,testy,legislatíva,bezpečnostná služba,zbraň,p
 - Účel: Funkcie aplikácie. Nie na sledovanie (tracking: Nie), nie na reklamu.
 - Šifrovanie: iba štandardné HTTPS → `ITSAppUsesNonExemptEncryption = false` (už nastavené).
 
-**Vekové hodnotenie (dotazník):** obsah sa týka legálneho vlastníctva zbraní (vzdelávanie, bez zobrazenia násilia). Pri otázke na zbrane/násilie odpovedať podľa dotazníka (väčšinou „žiadne“ alebo „zriedkavé/mierne – iba textový/vzdelávací odkaz“). Výsledok skontrolovať, odporúčané 12+ až 17+ podľa toho, ako dotazník interpretuje tému zbraní.
+**Vekové hodnotenie (dotazník):** obsah sa týka legálneho vlastníctva zbraní (vzdelávanie, bez zobrazenia násilia). Pri otázke na zbrane/násilie odpovedať podľa dotazníka (väčšinou „žiadne“ alebo „zriedkavé/mierne – iba textový/vzdelávací odkaz“). Výsledok skontrolovať, výsledok zo 7. 12. 2026: 16+ (zbrane „Frequent“, alkohol a drogy „Infrequent“).
 
 ## Screenshoty a grafika
 
@@ -113,10 +113,11 @@ Hotové súbory:
 - Play ikona 512×512 a feature graphic: `store/graphics/play/`
 - Play screenshoty (1434×2868, iOS zábery doplnené po stranách na pomer 2:1): `store/screenshots/play/`. Sú z iOS simulátora; po otestovaní Androidu zvážiť nafotenie z Androidu.
 - App Store screenshoty (1320×2868): `store/screenshots/ios/`
+- Zmenšené kópie 1206×2622 (JPG), nahraté do App Store Connect: `store/screenshots/ios-6.3/`
 
 ## Čo ešte chýba pred odoslaním
 
-Stav k 30. 11. 2026.
+Stav k 7. 12. 2026.
 
 - [x] Demo účty pre reviewerov (hlavný a záložný) vytvorené.
 - [x] Demo účty overené v simulátore: oba vidia kurzy Z, S a P; test, cvičný test a offline stiahnutie fungujú (mazanie účtu na nich neskúšať).
@@ -125,7 +126,7 @@ Stav k 30. 11. 2026.
 - [ ] Lektor: posúdiť, či do otázok alebo výkladu kurzu Z doplniť novú výnimku o zníženej sluchovej ostrosti pri skupinách E a F (190/2003, § 17 a § 22).
 - [x] Formulár preukazu: údaje sa dajú uložiť len v telefóne; telefón a súhlas sa vyžadujú len pri zapnutí SMS (overené v simulátore). Upravený text súhlasu zahrnúť do právnej kontroly.
 - [x] Prihlasovacie údaje zadané v Play Console.
-- [ ] Prihlasovacie údaje zadať v App Store Connect.
+- [x] Prihlasovacie údaje zadané v App Store Connect.
 - [x] Apple Developer účet overený.
 - [x] Play Console účet organizácie vytvorený, poplatok zaplatený, status obchodníka deklarovaný.
 - [x] Play Console: overenia účtu vybavené (totožnosť a ostatné úlohy na domovskej stránke).
@@ -135,10 +136,14 @@ Stav k 30. 11. 2026.
 - [x] Google Play: screenshoty (max 2:1), ikona 512×512 a feature graphic 1024×500 pripravené.
 - [x] Google Play: záznam v obchode vložený a uložený v konzole (na kontrolu zatiaľ neodoslaný).
 - [ ] Pred vydaním nahradiť screenshoty v Play zábermi z Androidu (telefón aj tablet). Dočasné tabletové v `store/screenshots/play-tablet/` sú iPhone zábery doplnené na 9:16.
-- [ ] App Store Connect: zmeniť názov appky na „SafeCore“, doplniť `ascAppId` do `eas.json`.
-- [ ] Produkčné buildy iOS a Android; Android otestovať na zariadení alebo emulátore (zatiaľ netestovaný).
+- [x] App Store Connect: názov appky „SafeCore“, `ascAppId` v `eas.json`.
+- [x] iOS: produkčný build 1.0.0 (2) nahratý a overený cez TestFlight.
+- [x] App Store Connect: údaje vyplnené (vek 16+, App Privacy, zadarmo, bez pevninskej Číny, DSA, DAC7).
+- [x] iOS 1.0 odoslaná na review 7. 12. 2026 (vydanie manuálne).
+- [ ] iOS: po schválení vydať (Release).
+- [ ] Android: dokončiť test na zariadení (build je v internom testovaní).
 - [ ] Otestovať zrušenie pripomienky nedokončeného testu po jeho dokončení a automatickú pripomienku platnosti zo servera.
 - [ ] Právnik/zodpovedná osoba prejde text na webe (ochrana osobných údajov, Twilio DPF; či text a súhlas so SMS pokrývajú aj push).
 - [x] Popis pre Google Play doplnený o upozornenie, že appka nezastupuje štátny orgán, a odkazy na Slov-Lex a MV SR.
 - [ ] Overiť pôvod tlačív a rád (či zodpovedajú uvedeným oficiálnym zdrojom).
-- [ ] Skontrolovať, že popis nepridáva odkaz na nákup (pravidlá obchodov).
+- [x] Skontrolovať, že popis nepridáva odkaz na nákup (pravidlá obchodov).
