@@ -117,7 +117,7 @@ Hotové súbory:
 
 ## Čo ešte chýba pred odoslaním
 
-Stav k 7. 12. 2026.
+Stav k 15. 12. 2026.
 
 - [x] Demo účty pre reviewerov (hlavný a záložný) vytvorené.
 - [x] Demo účty overené v simulátore: oba vidia kurzy Z, S a P; test, cvičný test a offline stiahnutie fungujú (mazanie účtu na nich neskúšať).
@@ -134,14 +134,16 @@ Stav k 7. 12. 2026.
 - [x] Play Console → Obsah aplikácie: všetkých 11 deklarácií vyplnených (hodnotenie obsahu PEGI 3).
 - [x] Screenshoty pre iOS: zábery 1–7 (1320×2868) v `store/screenshots/ios/`.
 - [x] Google Play: screenshoty (max 2:1), ikona 512×512 a feature graphic 1024×500 pripravené.
-- [x] Google Play: záznam v obchode vložený a uložený v konzole (na kontrolu zatiaľ neodoslaný).
-- [ ] Pred vydaním nahradiť screenshoty v Play zábermi z Androidu (telefón aj tablet). Dočasné tabletové v `store/screenshots/play-tablet/` sú iPhone zábery doplnené na 9:16.
+- [x] Google Play: záznam v obchode vložený, odoslaný na kontrolu 12. 12. 2026 a publikovaný (Aktivita podaní: Publikované).
+- [x] Play screenshoty telefónu nahradené zábermi z Androidu (`store/screenshots/play-android/`, 780×1560).
+- [ ] Overiť, že v Play Console nezostali tabletové iPhone zábery (`store/screenshots/play-tablet/`); voliteľne doplniť tabletové zábery z Androidu.
 - [x] App Store Connect: názov appky „SafeCore“, `ascAppId` v `eas.json`.
 - [x] iOS: produkčný build 1.0.0 (2) nahratý a overený cez TestFlight.
 - [x] App Store Connect: údaje vyplnené (vek 16+, App Privacy, zadarmo, bez pevninskej Číny, DSA, DAC7).
 - [x] iOS 1.0 odoslaná na review 7. 12. 2026 (vydanie manuálne).
-- [ ] iOS: po schválení vydať (Release).
-- [ ] Android: dokončiť test na zariadení (build je v internom testovaní).
+- [x] iOS: schválené Apple a vydané 12. 12. 2026.
+- [x] Android: build 1.0.0 (3) (blokované povolenia) otestovaný (PDF, notifikácie, offline) a publikovaný v Google Play.
+- [ ] Overiť zobrazenie appky vo verejnom Play obchode a prihlásenie reálnym účtom z obchodu (iOS aj Android).
 - [ ] Otestovať zrušenie pripomienky nedokončeného testu po jeho dokončení a automatickú pripomienku platnosti zo servera.
 - [ ] Právnik/zodpovedná osoba prejde text na webe (ochrana osobných údajov, Twilio DPF; či text a súhlas so SMS pokrývajú aj push).
 - [x] Popis pre Google Play doplnený o upozornenie, že appka nezastupuje štátny orgán, a odkazy na Slov-Lex a MV SR.
