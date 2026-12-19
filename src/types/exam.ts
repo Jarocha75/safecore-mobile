@@ -1,26 +1,30 @@
-/** Položka zoznamu sád otázok na skúšku (`GET /api/mobile/courses/[id]/exam-sets`). */
-export type ExamSetSummary = {
-  id: string;
+/** Časť vypracovaných otázok na skúšku (`GET /api/mobile/courses/[id]/exam-answers`). */
+export type ExamAnswerPartSummary = {
+  /** Písmeno časti: A–E. */
+  code: string;
   title: string;
-  questionCount: number;
+  topicCount: number;
 };
 
-export type ExamSetsResponse = { sets: ExamSetSummary[] };
+export type ExamAnswerPartsResponse = { parts: ExamAnswerPartSummary[] };
 
-/** Otázka s textovou odpoveďou (bez možností a bodovania). */
-export type ExamQuestion = {
+/** Podotázka s vypracovanou odpoveďou (odpoveď môže mať viac riadkov). */
+export type ExamAnswerItem = {
   id: string;
-  /** Napr. „Časť A“. */
-  part: string;
-  /** Názov predmetu / zákona, ku ktorému otázka patrí. */
-  subject: string;
   question: string;
   answer: string;
 };
 
-/** Sada otázok (`GET /api/mobile/courses/[id]/exam-sets/[setId]`). */
-export type ExamSet = {
+/** Okruh obsahuje 1 – 4 podotázky (počet sa líši podľa časti). */
+export type ExamAnswerTopic = {
   id: string;
+  number: number;
+  items: ExamAnswerItem[];
+};
+
+/** Časť s okruhmi (`GET /api/mobile/courses/[id]/exam-answers/[part]`). */
+export type ExamAnswerPart = {
+  code: string;
   title: string;
-  questions: ExamQuestion[];
+  topics: ExamAnswerTopic[];
 };

@@ -8,6 +8,6 @@ export type CachedResponse<T> = {
 /** Čo sa stiahlo pre kurz cez „Stiahnuť na offline“. */
 export type OfflineManifest = {
   tests: number;
-  examSets: number;
+  examParts: number;
   practiceExams: number;
 };

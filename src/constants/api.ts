@@ -24,10 +24,11 @@ export const ApiPath = {
   /** Každé volanie zloží nový cvičný test (kurz S). */
   practiceExam: (courseId: string) =>
     `/api/mobile/courses/${encodeURIComponent(courseId)}/practice-exam`,
-  examSets: (courseId: string) =>
-    `/api/mobile/courses/${encodeURIComponent(courseId)}/exam-sets`,
-  examSet: (courseId: string, setId: string) =>
-    `/api/mobile/courses/${encodeURIComponent(courseId)}/exam-sets/${encodeURIComponent(setId)}`,
+  /** Vypracované otázky na skúšku (kurz Z): zoznam častí A–E. */
+  examAnswerParts: (courseId: string) =>
+    `/api/mobile/courses/${encodeURIComponent(courseId)}/exam-answers`,
+  examAnswerPart: (courseId: string, part: string) =>
+    `/api/mobile/courses/${encodeURIComponent(courseId)}/exam-answers/${encodeURIComponent(part)}`,
   test: (testId: string) => `/api/mobile/tests/${encodeURIComponent(testId)}`,
   testResults: (testId: string) =>
     `/api/mobile/tests/${encodeURIComponent(testId)}/results`,

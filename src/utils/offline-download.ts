@@ -2,7 +2,7 @@ import { ApiPath } from "@/constants/api";
 import { DOWNLOAD_CONCURRENCY, PRACTICE_EXAM_VARIANTS } from "@/constants/offline";
 import type { CourseType } from "@/types/auth";
 import type { OfflineManifest } from "@/types/cache";
-import type { ExamSet, ExamSetsResponse } from "@/types/exam";
+import type { ExamAnswerPart, ExamAnswerPartsResponse } from "@/types/exam";
 import type { PracticeExam } from "@/types/practice-exam";
 import type { CourseTestsResponse, QuizTest } from "@/types/quiz";
 import { apiFetch } from "@/utils/api";
@@ -66,12 +66,12 @@ export async function downloadCourse({
   const tests = await apiFetch<CourseTestsResponse>(testsPath, { token });
   await store(userId, testsPath, tests);
 
-  let sets: ExamSetsResponse["sets"] = [];
+  let parts: ExamAnswerPartsResponse["parts"] = [];
   if (type === "Z") {
-    const setsPath = ApiPath.examSets(courseId);
-    const response = await apiFetch<ExamSetsResponse>(setsPath, { token });
-    await store(userId, setsPath, response);
-    sets = response.sets;
+    const partsPath = ApiPath.examAnswerParts(courseId);
+    const response = await apiFetch<ExamAnswerPartsResponse>(partsPath, { token });
+    await store(userId, partsPath, response);
+    parts = response.parts;
   }
 
   const practiceCount =
@@ -83,9 +83,9 @@ export async function downloadCourse({
       const path = ApiPath.test(t.id);
       await store(userId, path, await apiFetch<QuizTest>(path, { token }));
     }),
-    ...sets.map((s) => async () => {
-      const path = ApiPath.examSet(courseId, s.id);
-      await store(userId, path, await apiFetch<ExamSet>(path, { token }));
+    ...parts.map((p) => async () => {
+      const path = ApiPath.examAnswerPart(courseId, p.code);
+      await store(userId, path, await apiFetch<ExamAnswerPart>(path, { token }));
     }),
     ...Array.from({ length: practiceCount }, () => async () => {
       variants.push(
@@ -111,7 +111,7 @@ export async function downloadCourse({
 
   const manifest: OfflineManifest = {
     tests: tests.tests.length,
-    examSets: sets.length,
+    examParts: parts.length,
     practiceExams: variants.length,
   };
   await store(userId, manifestKey(courseId), manifest);

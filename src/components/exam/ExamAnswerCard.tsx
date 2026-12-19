@@ -4,26 +4,19 @@ import { StyleSheet, Text, View } from "react-native";
 import PressableScale from "@/components/ui/PressableScale";
 import { Palette } from "@/constants/palette";
 import { Font } from "@/constants/typography";
-import type { ExamQuestion } from "@/types/exam";
+import type { ExamAnswerItem } from "@/types/exam";
 
-/** Otázka, na ktorú si používateľ odpovie sám; správna odpoveď sa zobrazí na požiadanie. */
-export default function ExamQuestionCard({
-  question,
-}: {
-  question: ExamQuestion;
-}) {
+/** Podotázka, na ktorú si používateľ odpovie sám; vypracovaná odpoveď sa zobrazí na požiadanie. */
+export default function ExamAnswerCard({ item }: { item: ExamAnswerItem }) {
   const [revealed, setRevealed] = useState(false);
 
   return (
     <View style={styles.card}>
-      <Text style={styles.part}>
-        {question.part} · {question.subject}
-      </Text>
-      <Text style={styles.question}>{question.question}</Text>
+      <Text style={styles.question}>{item.question}</Text>
 
       {revealed ? (
         <View style={styles.answerBox}>
-          <Text style={styles.answer}>{question.answer}</Text>
+          <Text style={styles.answer}>{item.answer}</Text>
         </View>
       ) : null}
 
@@ -47,13 +40,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 16,
     marginBottom: 12,
-  },
-  part: {
-    fontFamily: Font.bodyMedium,
-    fontSize: 13,
-    lineHeight: 18,
-    color: Palette.primary,
-    marginBottom: 8,
   },
   question: {
     fontFamily: Font.bodySemiBold,

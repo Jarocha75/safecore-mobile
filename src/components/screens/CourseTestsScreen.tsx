@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import OfflineDownloadCard from "@/components/courses/OfflineDownloadCard";
 import PracticeExamCard from "@/components/exam/PracticeExamCard";
-import ExamSetsSection from "@/components/exam/ExamSetsSection";
+import ExamAnswerPartsSection from "@/components/exam/ExamAnswerPartsSection";
 import AsyncState from "@/components/ui/AsyncState";
 import PressableScale from "@/components/ui/PressableScale";
 import ScreenTopBar from "@/components/ui/ScreenTopBar";
@@ -27,8 +27,8 @@ export default function CourseTestsScreen({ courseId }: { courseId: string }) {
     ApiPath.courseTests(courseId),
   );
   const tests = data?.tests ?? [];
-  // Kurz Z má popri testoch aj sady otázok na skúšku, preto prázdny zoznam testov nie je koniec.
-  const hasExamSets = course?.type === "Z";
+  // Kurz Z má popri testoch aj vypracované otázky na skúšku, preto prázdny zoznam testov nie je koniec.
+  const hasExamAnswers = course?.type === "Z";
   const practiceExamType =
     course?.type === "S" || course?.type === "P" ? course.type : null;
 
@@ -36,7 +36,7 @@ export default function CourseTestsScreen({ courseId }: { courseId: string }) {
     <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
       <ScreenTopBar title={course?.title ?? "Testy"} />
 
-      {loading || error || (tests.length === 0 && !hasExamSets && !practiceExamType) ? (
+      {loading || error || (tests.length === 0 && !hasExamAnswers && !practiceExamType) ? (
         <AsyncState
           loading={loading}
           error={error}
@@ -80,7 +80,7 @@ export default function CourseTestsScreen({ courseId }: { courseId: string }) {
               <Ionicons name="chevron-forward" size={18} color={Palette.icon} />
             </PressableScale>
           ))}
-          {hasExamSets ? <ExamSetsSection courseId={courseId} /> : null}
+          {hasExamAnswers ? <ExamAnswerPartsSection courseId={courseId} /> : null}
         </ScrollView>
       )}
     </SafeAreaView>

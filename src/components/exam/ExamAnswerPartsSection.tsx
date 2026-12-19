@@ -8,18 +8,23 @@ import { CardStyles } from "@/constants/card-styles";
 import { Palette } from "@/constants/palette";
 import { Font } from "@/constants/typography";
 import { useApiResource } from "@/hooks/useApiResource";
-import type { ExamSetsResponse } from "@/types/exam";
-import { questionCountLabel } from "@/utils/quiz";
+import type { ExamAnswerPartsResponse } from "@/types/exam";
+import { topicCountLabel } from "@/utils/exam";
 
-const SECTION_TITLE = "Otázky na skúšku";
-const SECTION_HINT = "Odpovedz sám a potom si zobraz správnu odpoveď.";
+const SECTION_TITLE = "Vypracované otázky";
+const SECTION_HINT = "Odpovedz sám a potom si zobraz vypracovanú odpoveď.";
+const PART_LABEL = "Časť";
 
-/** Sekcia sád otázok na skúšku v zozname testov kurzu Z. */
-export default function ExamSetsSection({ courseId }: { courseId: string }) {
-  const { data, error, loading, reload } = useApiResource<ExamSetsResponse>(
-    ApiPath.examSets(courseId),
+/** Sekcia vypracovaných otázok na skúšku (časti A–E) v zozname testov kurzu Z. */
+export default function ExamAnswerPartsSection({
+  courseId,
+}: {
+  courseId: string;
+}) {
+  const { data, error, loading, reload } = useApiResource<ExamAnswerPartsResponse>(
+    ApiPath.examAnswerParts(courseId),
   );
-  const sets = data?.sets ?? [];
+  const parts = data?.parts ?? [];
 
   return (
     <View style={styles.section}>
@@ -42,22 +47,25 @@ export default function ExamSetsSection({ courseId }: { courseId: string }) {
           <Text style={styles.error}>{error} Skúsiť znova</Text>
         </PressableScale>
       ) : (
-        sets.map((set) => (
+        parts.map((part) => (
           <PressableScale
-            key={set.id}
+            key={part.code}
             style={CardStyles.listCard}
-            onPress={() => router.push(`/exam-set/${courseId}/${set.id}`)}
+            onPress={() => router.push(`/exam-answers/${courseId}/${part.code}`)}
             accessibilityRole="button"
-            accessibilityLabel={`${set.title}, ${questionCountLabel(set.questionCount)}`}
+            accessibilityLabel={`${PART_LABEL} ${part.code}, ${part.title}, ${topicCountLabel(part.topicCount)}`}
           >
             <View style={CardStyles.iconBox}>
-              <Ionicons name="reader" size={26} color={Palette.primary} />
+              <Text style={styles.code}>{part.code}</Text>
             </View>
             <View style={styles.texts}>
-              <Text style={styles.title}>{set.title}</Text>
-              <Text style={styles.meta}>
-                {questionCountLabel(set.questionCount)}
+              <Text style={styles.title}>
+                {PART_LABEL} {part.code}
               </Text>
+              <Text style={styles.subtitle} numberOfLines={2}>
+                {part.title}
+              </Text>
+              <Text style={styles.meta}>{topicCountLabel(part.topicCount)}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={Palette.icon} />
           </PressableScale>
@@ -88,6 +96,11 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: Palette.danger,
   },
+  code: {
+    fontFamily: Font.displayBold,
+    fontSize: 22,
+    color: Palette.primary,
+  },
   texts: { flex: 1 },
   title: {
     fontFamily: Font.bodySemiBold,
@@ -95,10 +108,17 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: Palette.text,
   },
-  meta: {
+  subtitle: {
     fontFamily: Font.body,
     fontSize: 14,
+    lineHeight: 19,
     color: Palette.textSecondary,
     marginTop: 2,
+  },
+  meta: {
+    fontFamily: Font.body,
+    fontSize: 13,
+    color: Palette.textSecondary,
+    marginTop: 4,
   },
 });
